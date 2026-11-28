@@ -1,0 +1,12 @@
+{
+  "name": "favre-extractor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Internal tool: fetch a favre-protected page with session cookies and emit the decrypted, base64-decoded payload. Mirrors decryptWithKey from ../src/favre_payload.js.",
+  "bin": { "favre-extract": "./index.js" },
+  "scripts": {
+    "start": "bun run index.js",
+    "test": "bun test"
+  }
+}
