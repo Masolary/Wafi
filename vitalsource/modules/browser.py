@@ -14,9 +14,12 @@ class BrowserManager:
         """Starts the Playwright browser."""
         self.playwright = sync_playwright().start()
         
-        # Browser initialization — use the pre-installed Chromium in this environment
+        # Browser initialization — use pre-installed Chromium if available (cloud), else let
+        # Playwright find its own (local installs after `playwright install chromium`).
+        _cloud_chromium = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+        _extra = {"executable_path": _cloud_chromium} if os.path.exists(_cloud_chromium) else {}
         self.browser_instance = self.playwright.chromium.launch(
-            executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+            **_extra,
             headless=self.headless,
             args=[
                 "--start-maximized",
